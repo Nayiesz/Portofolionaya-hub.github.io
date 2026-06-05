@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portofolio — Inaya Hayfa Prisasmito</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #0d0b14;
+      --bg2:       #13101f;
+      --card:      #1a1530;
+      --border:    #2e2650;
+      --purple:    #a07cf5;
+      --purple2:   #7b50e8;
+      --lavender:  #c9b8ff;
+      --accent:    #e0b3ff;
+      --text:      #e8e2f8;
+      --muted:     #8880a8;
+      --white:     #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .45;
+    }
+
+    /* ── GLOW BLOBS ── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 { width: 480px; height: 480px; background: #5b2dca22; top: -120px; left: -100px; }
+    .blob-2 { width: 360px; height: 360px; background: #9b3ee820; bottom: 0; right: -80px; }
+    .blob-3 { width: 260px; height: 260px; background: #c07aff18; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(13,11,20,.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--lavender);
+      letter-spacing: .04em;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .82rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+    nav ul a:hover { color: var(--lavender); }
+
+    /* ── WRAPPER ── */
+    main { position: relative; z-index: 1; }
+    .section { padding: 6rem 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+    .hero-inner { max-width: 700px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--purple);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: .3rem 1rem;
+      margin-bottom: 2rem;
+      animation: fadeUp .8s .1s both;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      color: var(--white);
+      animation: fadeUp .8s .2s both;
+    }
+    .hero-name span { color: var(--purple); font-style: italic; }
+    .hero-sub {
+      margin-top: 1.4rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 460px;
+      animation: fadeUp .8s .35s both;
+    }
+    .hero-cta {
+      margin-top: 2.8rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp .8s .5s both;
+    }
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.8rem;
+      border-radius: 8px;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: all .3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--purple2);
+      color: #fff;
+      box-shadow: 0 0 32px #7b50e855;
+    }
+    .btn-primary:hover { background: var(--purple); box-shadow: 0 0 48px #a07cf577; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--lavender);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--purple); background: #1a153044; }
+
+    /* ── SECTION HEADER ── */
+    .section-label {
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 3rem;
+      line-height: 1.15;
+    }
+    .section-title em { color: var(--lavender); font-style: italic; }
+
+    /* ── TIMELINE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--border) 10%, var(--border) 90%, transparent);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 2.4rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity .6s, transform .6s;
+    }
+    .tl-item.visible { opacity: 1; transform: translateX(0); }
+    .tl-dot {
+      position: absolute;
+      left: -2.5rem;
+      top: .45rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--purple2);
+      box-shadow: 0 0 12px var(--purple2);
+    }
+    .tl-year {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: .25rem;
+    }
+    .tl-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .tl-sub {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-top: .15rem;
+    }
+
+    /* ── CARDS ── */
+    .cards { display: grid; gap: 1.2rem; }
+    .cards-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .6s, transform .6s, box-shadow .3s, border-color .3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px #00000044;
+      border-color: var(--purple2);
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: .4rem;
+    }
+    .card-role {
+      font-size: .8rem;
+      color: var(--purple);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+    }
+    .card-desc {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    /* ── HOBI PILLS ── */
+    .hobi-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .hobi-pill {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: .9rem 1.6rem;
+      font-size: .92rem;
+      color: var(--lavender);
+      transition: all .3s;
+      opacity: 0;
+      transform: scale(.92);
+    }
+    .hobi-pill.visible { opacity: 1; transform: scale(1); }
+    .hobi-pill:hover {
+      background: var(--border);
+      border-color: var(--purple);
+      box-shadow: 0 0 24px #a07cf522;
+    }
+    .hobi-pill .icon { font-size: 1.4rem; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    footer span { color: var(--lavender); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SCROLL PROGRESS ── */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple2), var(--accent));
+      z-index: 200;
+      transition: width .1s linear;
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.4rem; }
+      nav ul { gap: 1rem; }
+      .hero-inner { padding-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IHP</div>
+  <ul>
+    <li><a href="#pendidikan">Pendidikan</a></li>
+    <li><a href="#kerja">Kerja</a></li>
+    <li><a href="#organisasi">Organisasi</a></li>
+    <li><a href="#hobi">Hobi</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero" class="section">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-tag">✦ Portofolio Pribadi</div>
+        <h1 class="hero-name">
+          Inaya Hayfa<br/><span>Prisasmito</span>
+        </h1>
+        <p class="hero-sub">
+          Mahasiswi S1 Teknik Industri · FTSL Institut Teknologi Bandung<br/>
+          Pemimpin, Pendidik, dan Pemelajar Sejati.
+        </p>
+        <div class="hero-cta">
+          <a href="#pendidikan" class="btn btn-primary">Lihat Perjalanan</a>
+          <a href="#organisasi" class="btn btn-outline">Organisasi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- PENDIDIKAN -->
+  <section id="pendidikan" class="section">
+    <div class="container">
+      <p class="section-label">✦ Jejak Pendidikan</p>
+      <h2 class="section-title">Perjalanan <em>Akademik</em></h2>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">Sekolah Dasar</div>
+          <div class="tl-title">SDIT Nurul Hayat</div>
+          <div class="tl-sub">Pendidikan dasar berbasis nilai islami dan karakter</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">Sekolah Menengah Pertama</div>
+          <div class="tl-title">SMP PGRI 400</div>
+          <div class="tl-sub">Membangun fondasi ilmu dan sosial</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">Sekolah Menengah Atas</div>
+          <div class="tl-title">SMA Prestasi Prima</div>
+          <div class="tl-sub">Aktif dalam kepemimpinan dan pengembangan diri</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">Perguruan Tinggi · Sekarang</div>
+          <div class="tl-title">S1 Teknik Industri — FTSL, ITB</div>
+          <div class="tl-sub">Institut Teknologi Bandung · Sarjana Teknik Industri</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- KERJA -->
+  <section id="kerja" class="section">
+    <div class="container">
+      <p class="section-label">✦ Jejak Kerja</p>
+      <h2 class="section-title">Pengalaman <em>Profesional</em></h2>
+      <div class="cards cards-2">
+
+        <div class="card">
+          <div class="card-icon">🏢</div>
+          <div class="card-title">PT Roda Tiga</div>
+          <div class="card-role">Admin · Magang · 2023</div>
+          <div class="card-desc">Mengelola administrasi operasional perusahaan, berkoordinasi antar divisi, dan mendukung kelancaran proses kerja harian.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ORGANISASI -->
+  <section id="organisasi" class="section">
+    <div class="container">
+      <p class="section-label">✦ Organisasi</p>
+      <h2 class="section-title">Jejak <em>Kepemimpinan</em></h2>
+      <div class="cards cards-2">
+
+        <div class="card">
+          <div class="card-icon">👑</div>
+          <div class="card-title">OSIS SMA Prestasi Prima</div>
+          <div class="card-role">Ketua · 2020–2021</div>
+          <div class="card-desc">Memimpin organisasi siswa intra sekolah, mengkoordinasi program kerja, dan menjadi jembatan antara siswa dan pihak sekolah.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <div class="card-title">Committee of School Profession</div>
+          <div class="card-role">Wakil Ketua</div>
+          <div class="card-desc">Berperan aktif dalam pengelolaan program pengembangan profesi siswa dan pelaksanaan kegiatan berbasis karir.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- HOBI -->
+  <section id="hobi" class="section">
+    <div class="container">
+      <p class="section-label">✦ Hobi & Minat</p>
+      <h2 class="section-title">Yang Aku <em>Cintai</em></h2>
+      <div class="hobi-grid">
+
+        <div class="hobi-pill">
+          <span class="icon">📚</span>
+          <span>Membaca</span>
+        </div>
+
+        <div class="hobi-pill">
+          <span class="icon">🌱</span>
+          <span>Sharing Education</span>
+        </div>
+
+        <div class="hobi-pill">
+          <span class="icon">🎯</span>
+          <span>Tutor</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Dibuat dengan 💜 oleh <span>Inaya Hayfa Prisasmito</span> · S1 FTSL ITB</p>
+  <p style="margin-top:.4rem; font-size:.75rem;">Portofolio Praktikum Komputer · 2025</p>
+</footer>
+
+<script>
+  // ── Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const el = document.getElementById('progress');
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    el.style.width = (scrolled / total * 100) + '%';
+  });
+
+  // ── Intersection Observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, entry.target.dataset.delay || 0);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  // Stagger timeline items
+  document.querySelectorAll('.tl-item').forEach((el, i) => {
+    el.dataset.delay = i * 120;
+    observer.observe(el);
+  });
+
+  // Stagger cards
+  document.querySelectorAll('.card').forEach((el, i) => {
+    el.dataset.delay = i * 100;
+    observer.observe(el);
+  });
+
+  // Stagger hobi pills
+  document.querySelectorAll('.hobi-pill').forEach((el, i) => {
+    el.dataset.delay = i * 100;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
